@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smartphone Recommendation Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif']
+                    },
+                    colors: {
+                        neonBlue: '#3b82f6',
+                        cyberPurple: '#a855f7',
+                        cyberDark: '#0b0f19',
+                        emeraldPrice: '#10b981'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        input,
+        select {
+            color: #ffffff !important;
+            background-color: #0f172a !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        }
+        
+        input::placeholder {
+            color: #64748b !important;
+        }
+        
+        .glass-3d {
+            background: rgba(15, 23, 42, 0.85) !important;
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card-3d {
+            background-color: #0f172a !important;
+            border: 1px solid rgba(255, 255, 255, 0.05) !important;
+            transition: all 0.3s ease;
+        }
+        
+        .card-3d:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.15);
+        }
+    </style>
+</head>
+
+<body class="bg-[#070a13] text-slate-100 antialiased font-sans overflow-x-hidden">
+
+    <nav class="sticky top-0 z-50 bg-[#070a13]/80 backdrop-blur-md border-b border-white/5 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="h-9 w-9 bg-gradient-to-tr from-neonBlue to-cyberPurple rounded-xl flex items-center justify-center shadow-lg transform rotate-12">
+                    <span class="text-white font-display font-bold text-sm">S</span>
+                </div>
+                <span class="font-display font-bold text-lg bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent tracking-wide">SMARTPHONE ENGINE</span>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-400">
+                <a href="#" class="hover:text-white transition">Home</a>
+                <a href="#" class="hover:text-white transition">About</a>
+                <a href="#" class="hover:text-white transition">Contact </a>
+
+            </div>
+            <span class="text-xs bg-emerald-500/10 text-emerald-400 font-medium px-3 py-1 rounded-full border border-emerald-500/20 shadow-[0_0_15px_rgba(16,185,129,0.1)]">Node: Active</span>
+        </div>
+    </nav>
+
+    <header class="relative pt-16 pb-28 px-4 overflow-hidden">
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-neonBlue/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-1/3 left-1/3 w-[300px] h-[300px] bg-cyberPurple/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10 text-center">
+            <span class="font-display text-xs font-bold tracking-widest text-cyberPurple bg-purple-500/10 px-4 py-1.5 rounded-full uppercase mb-4 inline-block border border-purple-500/20">Next-Gen Interface</span>
+            <h1 class="text-4xl md:text-6xl font-display font-extrabold text-white tracking-tight mb-4">
+                Find Your Perfect Smartphone Instantly </h1>
+            <p class="text-slate-400 text-base md:text-lg max-w-2xl mx-auto mb-12 font-light">
+                Fine-tune dataset queries using specialized input arrays to find calibrated device recommendations.
+            </p>
+
+            <div class="glass-3d p-6 md:p-8 rounded-3xl max-w-5xl mx-auto shadow-2xl text-left">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Mobile Brand</label>
+                        <input type="text" id="brand" class="w-full bg-slate-900/60 border border-white/10 text-white placeholder-slate-500 text-sm px-4 py-3 rounded-xl outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition" placeholder="e.g., Samsung, Apple">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Model Name</label>
+                        <input type="text" id="model_name" class="w-full bg-slate-900/60 border border-white/10 text-white placeholder-slate-500 text-sm px-4 py-3 rounded-xl outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition" placeholder="e.g., Galaxy, iPhone Pro">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Select Budget Range</label>
+                        <select id="budget" class="w-full bg-slate-900/60 border border-white/10 text-white text-sm px-4 py-3 rounded-xl outline-none focus:border-neonBlue transition cursor-pointer">
+                            <option value="">All Price Ranges</option>
+                            <option value="budget">Budgets (Under ₹20k)</option>
+                            <option value="mid-range">Premiums (₹20k - ₹50k)</option>
+                            <option value="premium">Ultra Premiums (Above ₹50k)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Max Price</label>
+                        <input type="number" id="price" class="w-full bg-slate-900/60 border border-white/10 text-white placeholder-slate-500 text-sm px-4 py-3 rounded-xl outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition" placeholder="Maximum ₹ Value">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">RAM </label>
+                        <input type="text" id="ram" class="w-full bg-slate-900/60 border border-white/10 text-white placeholder-slate-500 text-sm px-4 py-3 rounded-xl outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition" placeholder="e.g., 8 GB, 12 GB">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Rear Camera (MP)</label>
+                        <input type="text" id="camera" class="w-full bg-slate-900/60 border border-white/10 text-white placeholder-slate-500 text-sm px-4 py-3 rounded-xl outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition" placeholder="e.g., 50 MP, 108 MP">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Battery Capacity (mAh)</label>
+                        <input type="text" id="battery" class="w-full bg-slate-900/60 border border-white/10 text-white placeholder-slate-500 text-sm px-4 py-3 rounded-xl outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition" placeholder="e.g., 5000 mAh">
+                    </div>
+                </div>
+
+                <div class="text-center mt-8">
+                    <button onclick="getRecommendations()" class="btn btn-primary bg-gradient-to-r from-blue-600 to-purple-600 border-0 text-white font-bold px-5 py-3 rounded-pill text-uppercase tracking-wider shadow">
+                        Execute Search Query
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 -mt-12 mb-20">
+        <div class="row g-4">
+
+            <section class="col-lg-8">
+                <div class="bg-[#0c1222] rounded-3xl p-6 min-h-[550px] border border-white/5 shadow-xl">
+                    <div class="flex items-center justify-between border-b border-white/5 pb-4 mb-6">
+                        <h2 class="font-display font-bold text-lg text-white tracking-wide">Smartphone Recommendations Engine </h2>
+                        <span class="text-[10px] tracking-widest uppercase bg-blue-500/10 text-blue-400 font-semibold px-3 py-1 rounded-md border border-blue-500/20"> 📱 Live Database Records</span>
+                    </div>
+
+                    <div id="results-grid" class="row g-3">
+                        <div class="col-12 text-center py-24 text-slate-500">
+                            <div class="w-12 h-12 rounded-2xl bg-slate-900 flex items-center justify-center mx-auto mb-4 border border-white/5 text-slate-400">⚡</div>
+                            <p class="font-medium text-sm">Select your preferences above and click 'Find Best Phones For Me' to see results!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="col-lg-4">
+                <div class="bg-[#0c1222] rounded-3xl border border-white/5 flex flex-col overflow-hidden sticky top-24 shadow-2xl" style="height: 560px;">
+                    <div class="bg-gradient-to-r from-slate-950 to-slate-900 p-4 border-b border-white/5 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="relative">
+                                <div class="w-10 h-10 bg-gradient-to-br from-neonBlue to-cyberPurple rounded-xl flex items-center justify-center font-display font-bold text-xs text-white shadow-inner">
+                                    AI
+                                </div>
+                                <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-slate-950 rounded-full"></span>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-xs text-white tracking-wider uppercase">Sakshi Assistant</h3>
+                                <p class="text-[10px] text-slate-500 font-medium">Realtime Parsing Active</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-950/30 text-xs" id="chat-messages">
+                        <div class="flex items-start space-x-2.5 max-w-[85%]">
+                            <div class="bg-[#12192c] border border-white/5 text-slate-300 p-3.5 rounded-2xl rounded-tl-none shadow-sm text-left leading-relaxed">
+                                👋 Hello! I am your Smart AI Assistant. Ask me anything about smartphone specifications, compare features, or find the best phone according to your budget! </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-slate-950/60 border-t border-white/5">
+                        <div class="flex items-center bg-slate-900/80 rounded-xl px-3 py-2 border border-white/5 focus-within:border-neonBlue transition-all">
+                            <input type="text" id="chat-input" class="w-full bg-transparent border-0 outline-none text-xs text-slate-200 px-2 placeholder-slate-600" placeholder="Type prompt matrix instructions...">
+                            <button onclick="sendMessage()" class="bg-gradient-to-r from-neonBlue to-cyberPurple text-white font-display font-bold text-[10px] tracking-wider uppercase px-4 py-2 rounded-lg shadow-md transition-all shrink-0">
+                                Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        async function getRecommendations() {
+            const budget = document.getElementById('budget').value;
+            const price = document.getElementById('price').value;
+            const brand = document.getElementById('brand').value;
+            const camera = document.getElementById('camera').value;
+            const ram = document.getElementById('ram').value;
+            const battery = document.getElementById('battery').value;
+            const model_name = document.getElementById('model_name').value;
+
+            try {
+                const response = await fetch('/api/recommend', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        budget,
+                        price,
+                        brand,
+                        camera,
+                        ram,
+                        battery,
+                        model_name
+                    })
+                });
+
+                const data = await response.json();
+                const grid = document.getElementById('results-grid');
+                grid.innerHTML = '';
+
+                if (data.length === 0) {
+                    grid.innerHTML = `
+                        <div class="col-12 text-center py-20 text-slate-600">
+                            <p class="text-sm font-medium">Zero database hits detected matching the active parameter configuration.</p>
+                        </div>`;
+                    return;
+                }
+
+                data.forEach(phone => {
+                    const col = document.createElement('div');
+                    col.className = 'col-md-6 col-sm-12';
+                    col.innerHTML = `
+                        <div class="bg-[#101726] rounded-2xl p-4 border border-white/5 card-3d flex flex-col h-100 shadow-lg mb-3">
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="bg-blue-500/10 text-blue-400 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider border border-blue-500/10">${phone.brand}</span>
+                                <span class="text-emerald-400 font-display font-bold text-base">₹${phone.price.toLocaleString('en-IN')}</span>
+                            </div>
+                            <h4 class="font-display font-bold text-white text-sm mb-4 flex-1 tracking-wide">${phone.model}</h4>
+                            
+                            <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-[11px] text-slate-400 border-t border-white/5 pt-3">
+                                <div class="flex items-center space-x-1.5"><span>💾</span><span>RAM: <strong class="text-slate-200">${phone.ram || 'N/A'}</strong></span></div>
+                                <div class="flex items-center space-x-1.5"><span>🔋</span><span>Battery: <strong class="text-slate-200">${phone.battery || 'N/A'}</strong></span></div>
+                                <div class="flex items-center space-x-1.5"><span>📷</span><span>Rear: <strong class="text-slate-200">${phone.back_camera || 'N/A'}</strong></span></div>
+                                <div class="flex items-center space-x-1.5"><span>🤳</span><span>Front: <strong class="text-slate-200">${phone.front_camera || 'N/A'}</strong></span></div>
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(col);
+                });
+            } catch (error) {
+                console.error("Error fetching data:", error);
+            }
+        }
+
+        async function sendMessage() {
+            const inputEl = document.getElementById('chat-input');
+            const msgText = inputEl.value.trim();
+            if (!msgText) return;
+
+            appendMessage(msgText, 'user-msg');
+            inputEl.value = '';
+
+            try {
+                const response = await fetch('/api/chatbot', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: msgText
+                    })
+                });
+
+                const data = await response.json();
+                appendMessage(data.reply, 'bot-msg');
+            } catch (error) {
+                console.error("Error chatbot connection:", error);
+            }
+        }
+
+        function appendMessage(text, className) {
+            const messagesContainer = document.getElementById('chat-messages');
+            const msgDiv = document.createElement('div');
+
+            if (className === 'user-msg') {
+                msgDiv.className = 'flex justify-end w-full mb-2';
+                msgDiv.innerHTML = `<div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white text-xs p-3 rounded-2xl rounded-tr-none max-w-[85%] text-left shadow-md">${text}</div>`;
+            } else {
+                msgDiv.className = 'flex justify-start w-full mb-2';
+                msgDiv.innerHTML = `<div class="bg-[#12192c] border border-white/5 text-slate-300 p-3.5 rounded-2xl rounded-tl-none max-w-[85%] text-left shadow-sm">${text}</div>`;
+            }
+
+            messagesContainer.appendChild(msgDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+    </script>
+</body>
+
+</html>
