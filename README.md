@@ -1,4 +1,4 @@
-# 📱 Next-Gen Smartphone Recommendation Engine & AI Assistant
+# 📱Smartphone Recommendation Engine & AI Assistant
 
 A premium, full-stack predictive web application built using **Flask (Python)** and **MongoDB** that matches and suggests smartphones dynamically from a bulk dataset. It features an advanced 3D-inspired glassmorphism filter dashboard alongside an integrated interactive AI Assistant.
 
